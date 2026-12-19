@@ -1,0 +1,39 @@
+
+# Local settings & caches
+*.kicad_prl
+fp-info-cache
+
+# KiCad backups & local history
+*-backups/
+.history/
+
+# Lock & autosave files
+~*.lck
+*.lck
+_autosave-*
+\#auto_saved_files\#
+
+# Legacy backup files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+*~
+~*
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+
+# Exported netlists & autorouter files
+*.net
+*.dsn
+*.ses
+
+# Optional: Generated manufacturing outputs (uncomment if built via CI or attached to releases)
+# *.xml
+# *.csv
+# /gerbers/
+# /production/
+# *.zip
