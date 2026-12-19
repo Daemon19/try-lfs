@@ -1,0 +1,2 @@
+try-lfs.kicad_pcb filter=lfs diff=lfs merge=lfs -text lockable
+try-lfs.kicad_sch filter=lfs diff=lfs merge=lfs -text lockable
