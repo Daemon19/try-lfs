@@ -1,0 +1,31 @@
+name: KiCad PR Review Artifacts
+
+on:
+  pull_request:
+    paths:
+      - '**.kicad_sch'
+      - '**.kicad_pcb'
+      - '**.kicad_pro'
+      - 'config.kibot.yaml'
+      - '.github/workflows/kicad-pr.yml'
+  workflow_dispatch:
+
+jobs:
+  build_docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run KiBot
+        uses: INTI-CMNB/KiBot@v2_k10
+        with:
+          config: config.kibot.yaml
+          dir: output
+
+      - name: Upload PDF dan Render PCB
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-pr-review
+          path: output/

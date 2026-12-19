@@ -1,0 +1,24 @@
+kibot:
+  version: 1
+
+outputs:
+  - name: 'schematic_pdf'
+    comment: 'Ekspor skematik ke PDF untuk review PR'
+    type: pdf_sch_print
+    dir: docs/schematic
+
+  - name: 'pcb_top'
+    comment: 'Render 2D PCB tampak atas'
+    type: pcbdraw
+    dir: docs/pcb
+    options:
+      format: png
+      bottom: false
+
+  - name: 'pcb_bottom'
+    comment: 'Render 2D PCB tampak bawah'
+    type: pcbdraw
+    dir: docs/pcb
+    options:
+      format: png
+      bottom: true
